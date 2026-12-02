@@ -5,8 +5,9 @@
   "description": "",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "test": "node --test"
+  "start": "node server.js",
+  "test": "node --test",
+  "test:race": "node scripts/testRaceCondition.js"
   },
   "keywords": [],
   "author": "",

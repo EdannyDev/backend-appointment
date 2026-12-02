@@ -118,6 +118,30 @@ node server.js
 
 The API will be available at `http://localhost:5000`.
 
+## 🔒 Concurrency Check
+
+Two clients booking at the same time are handled with a MySQL named lock on the date: the first request takes the lock, the second waits its turn and then re-validates whether the slot is still free.
+
+`scripts/testRaceCondition.js` is a manual check against a running instance (development database only). It logs in with a test client (`CLIENT_EMAIL`, `CLIENT_PASSWORD`) and fires two simultaneous bookings for a given date and start times (service A: 45 min, service B: 30 min; these durations must match the database). It reports whether the outcome is correct: exactly one booking when the time ranges overlap, both when they do not. Use a different future business day for each run, since bookings from earlier runs on the same date interfere.
+
+Verified in three scenarios: two with overlap and a no-overlap control.
+
+| Scenario | Start A / Start B | Expected | Result |
+|---|---|---|---|
+| No overlap (control) | 10:00 / 11:00 | Both created | ✔ |
+| Partial overlap | 10:00 / 10:30 | One created, one rejected (409) | ✔ |
+| Same start time | 10:00 / 10:00 | One created, one rejected (409) | ✔ |
+
+```bash
+npm run test:race -- 2026-12-18 10:00 10:30
+```
+
+## ⚠️ Known Limitations
+
+- The lock is taken per full date, not per time slot. It is enough for a small business, but with high daily volume appointments that do not compete would still wait for each other.
+- Not multi-tenant.
+- The first admin is promoted manually in the database.
+
 ## 🌐 Deployment
 
 The API is deployed on [Render](https://render.com) (free tier), with [Aiven](https://aiven.io) MySQL (free tier) as the managed database.
@@ -132,6 +156,7 @@ Render's free tier spins the service down after periods of inactivity, so the fi
 |-----------------|----------------------------------------|
 | `npm start`     | Starts the server                      |
 | `npm test`      | Runs the unit test suite               |
+| `npm run test:race -- <date> <startA> <startB>` | Runs the booking concurrency check (set `CLIENT_EMAIL` and `CLIENT_PASSWORD` first) |
 
 ## 🧪 Testing
 
@@ -140,6 +165,8 @@ The project includes unit tests covering availability calculation and booking va
 ```bash
 npm test
 ```
+
+These tests mock the database, so they do not exercise the lock: concurrency is covered by the manual script above.
 
 ---
 

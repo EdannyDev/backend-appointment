@@ -1,16 +1,29 @@
-// Script de prueba manual para verificar el fix de condición de carrera.
-const BASE_URL = 'http://localhost:5000/api/v2';
-const CLIENT_EMAIL = 'tu_cliente_de_prueba@correo.com';
-const CLIENT_PASSWORD = 'TuPassword123!';
+// Prueba manual de condición de carrera: dispara 2 reservas simultáneas y verifica el resultado.
+// Uso: node scripts/testRaceCondition.js <YYYY-MM-DD> <inicio A> <inicio B>
+// Requiere CLIENT_EMAIL y CLIENT_PASSWORD (cliente de prueba). Usa una fecha distinta en cada corrida.
+const BASE_URL = process.env.API_URL || 'http://localhost:5000/api/v2';
+const { CLIENT_EMAIL, CLIENT_PASSWORD } = process.env;
 
+// Deben coincidir con la duración de estos servicios en la BD
 const SERVICE_A_ID = 1;
 const SERVICE_A_DURATION_MIN = 45;
 const SERVICE_B_ID = 2;
 const SERVICE_B_DURATION_MIN = 30;
 
-const TEST_DATE = '2026-09-28';
-const START_TIME_A = '10:00';
-const START_TIME_B = '11:00';
+const [TEST_DATE, START_TIME_A, START_TIME_B] = process.argv.slice(2);
+const DATE_FORMAT = /^\d{4}-\d{2}-\d{2}$/;
+const TIME_FORMAT = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+if (
+  !CLIENT_EMAIL || !CLIENT_PASSWORD ||
+  !DATE_FORMAT.test(TEST_DATE || '') ||
+  !TIME_FORMAT.test(START_TIME_A || '') ||
+  !TIME_FORMAT.test(START_TIME_B || '')
+) {
+  console.error('Uso: node scripts/testRaceCondition.js <YYYY-MM-DD> <inicio A> <inicio B>');
+  console.error('Define también CLIENT_EMAIL y CLIENT_PASSWORD.');
+  process.exit(1);
+}
 
 const toMinutes = (hhmm) => {
   const [h, m] = hhmm.split(':').map(Number);
@@ -85,7 +98,7 @@ const run = async () => {
     } else if (successCount === 2) {
       console.log('BUG: los horarios se traslapaban y ambas reservas se crearon. Hay doble-booking real.');
     } else {
-      console.log('Ninguna se creó — revisa los datos de prueba (servicios, horario laboral, fecha).');
+      console.log('Ninguna se creó — revisa los datos de prueba (servicios, horario laboral, fecha). ¿Esa fecha ya tenía citas de otra corrida?');
     }
   } else {
     if (successCount === 2) {
@@ -93,7 +106,7 @@ const run = async () => {
     } else if (successCount === 1) {
       console.log('REVISAR: los horarios no debían traslaparse, pero solo una reserva se creó.');
     } else {
-      console.log('Ninguna se creó — revisa los datos de prueba (servicios, horario laboral, fecha).');
+      console.log('Ninguna se creó — revisa los datos de prueba (servicios, horario laboral, fecha). ¿Esa fecha ya tenía citas de otra corrida?');
     }
   }
 };
