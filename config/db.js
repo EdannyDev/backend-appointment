@@ -12,7 +12,12 @@ export const db = mysql.createPool({
   connectionLimit: 10,
   queueLimit: 0,
   ssl:
-    process.env.NODE_ENV === 'production'
-      ? { rejectUnauthorized: false }
+    process.env.DB_SSL === 'true'
+      ? { minVersion: 'TLSv1.2', rejectUnauthorized: true }
       : false,
+});
+
+// Configuración de la zona horaria para la conexión a la base de datos
+db.on('connection', (connection) => {
+  connection.query("SET time_zone = '-05:00'");
 });
