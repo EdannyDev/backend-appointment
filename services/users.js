@@ -340,7 +340,7 @@ export const deactivateAccount = async (userId) => {
     );
 
     await connection.query(
-      'UPDATE appointments SET status = "CANCELLED" WHERE user_id = ? AND date >= CURDATE()',
+      "UPDATE appointments SET status = 'CANCELLED' WHERE user_id = ? AND date >= CURDATE() AND status IN ('PENDING', 'CONFIRMED')",
       [userId]
     );
 

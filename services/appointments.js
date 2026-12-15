@@ -469,7 +469,7 @@ export const cancel = async (appointmentId, userId) => {
     };
 
   await db.query(
-    'UPDATE appointments SET status = "CANCELLED" WHERE id = ?',
+    "UPDATE appointments SET status = 'CANCELLED' WHERE id = ?",
     [appointmentId]
   );
 
