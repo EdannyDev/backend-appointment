@@ -102,6 +102,7 @@ cp .env.example .env
 | `DB_PORT`           | MySQL port (required in production)                       | `3306`                          |
 | `DB_USER`           | MySQL user                                                 | `root`                          |
 | `DB_PASSWORD`       | MySQL password                                             | *(empty for local dev)*         |
+| `DB_SSL`            | Data encryption for the database                           | *(false for local dev)*         |
 | `DB_NAME`           | MySQL database name                                        | `appointmentsDB`                |
 | `JWT_SECRET`        | Secret key used to sign JWT tokens                         | `your_jwt_secret_key`           |
 | `JWT_EXPIRES_IN`    | JWT expiration window                                      | `1d`                             |
@@ -144,7 +145,7 @@ npm run test:race -- 2026-12-18 10:00 10:30
 
 ## 🌐 Deployment
 
-The API is deployed on [Render](https://render.com) (free tier), with [Aiven](https://aiven.io) MySQL (free tier) as the managed database.
+The API is deployed on [Render](https://render.com) (free tier), with [TiDB Cloud](https://tidbcloud.com) MySQL (free tier) as the managed database.
 
 ### Cold Starts & Health Checks
 
