@@ -8,7 +8,7 @@ const BUFFER_MINUTES = 30;
 const addDays = (days) => {
   const d = new Date();
   d.setDate(d.getDate() + days);
-  return d.toISOString().slice(0, 10);
+  return d.toLocaleDateString('en-CA');
 };
 
 // Mock de conexión: Entrega respuestas predefinidas a las queries, y registra las queries que se hicieron
@@ -183,7 +183,7 @@ describe('validateAndGetEndTime', () => {
     const now = new Date();
     const soon = new Date(now.getTime() + 10 * 60000);
     const start_time = `${String(soon.getHours()).padStart(2, '0')}:${String(soon.getMinutes()).padStart(2, '0')}`;
-    const todayStr = now.toISOString().slice(0, 10);
+    const todayStr = now.toLocaleDateString('en-CA');
 
     const conn = createMockConn([
       [[{ duration: 15 }]],

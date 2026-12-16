@@ -112,7 +112,7 @@ export const sendAppointmentCreatedClient = async (to, { clientName, serviceName
     subject: `Tu cita ha sido agendada — ${APP_NAME}`,
     html: `${header()}
       ${pill('🗓️', 'Cita agendada', '#dcfce7', '#166534')}
-      ${bodyHeader('¡Tu cita está registrada!', `Hola ${clientName}, tu cita ha sido registrada correctamente. Aquí tienes los detalles:`)}
+      ${bodyHeader('¡Tu cita está registrada!', `Hola ${escapeHtml(clientName)}, tu cita ha sido registrada correctamente. Aquí tienes los detalles:`)}
       ${appointmentRows({ serviceName, date, startTime, endTime })}
       ${note('Puedes cancelar o reprogramar tu cita con al menos <strong>12 horas de anticipación</strong> desde tu cuenta.')}
     ${footer()}`,
@@ -130,8 +130,8 @@ export const sendAppointmentCancelledClient = async (to, { clientName, serviceNa
       ${bodyHeader(
         'Tu cita ha sido cancelada',
         cancelledByAdmin
-          ? `Hola ${clientName}, tu cita ha sido cancelada por el equipo. Si tienes dudas, contáctanos.`
-          : `Hola ${clientName}, tu solicitud de cancelación fue procesada correctamente.`
+          ? `Hola ${escapeHtml(clientName)}, tu cita ha sido cancelada por el equipo. Si tienes dudas, contáctanos.`
+          : `Hola ${escapeHtml(clientName)}, tu solicitud de cancelación fue procesada correctamente.`
       )}
       ${appointmentRows({ serviceName, date, startTime, endTime })}
       ${note('Puedes agendar una nueva cita cuando gustes desde tu cuenta.')}
@@ -147,7 +147,7 @@ export const sendAppointmentRescheduledClient = async (to, { clientName, service
     subject: `Tu cita ha sido reprogramada — ${APP_NAME}`,
     html: `${header()}
       ${pill('🔄', 'Cita reprogramada', '#dbeafe', '#1d4ed8')}
-      ${bodyHeader('Tu cita fue reprogramada', `Hola ${clientName}, tu cita ha sido reprogramada. Aquí están los nuevos detalles:`)}
+      ${bodyHeader('Tu cita fue reprogramada', `Hola ${escapeHtml(clientName)}, tu cita ha sido reprogramada. Aquí están los nuevos detalles:`)}
       ${rescheduleRows({ serviceName, date, startTime, endTime })}
       ${note('Si necesitas otro cambio, recuerda hacerlo con al menos <strong>12 horas de anticipación</strong>.')}
     ${footer()}`,
@@ -162,7 +162,7 @@ export const sendAppointmentConfirmedClient = async (to, { clientName, serviceNa
     subject: `Tu cita ha sido confirmada — ${APP_NAME}`,
     html: `${header()}
       ${pill('✅', 'Cita confirmada', '#dcfce7', '#166534')}
-      ${bodyHeader('¡Tu cita está confirmada!', `Hola ${clientName}, el equipo ha confirmado tu cita. ¡Te esperamos!`)}
+      ${bodyHeader('¡Tu cita está confirmada!', `Hola ${escapeHtml(clientName)}, el equipo ha confirmado tu cita. ¡Te esperamos!`)}
       ${appointmentRows({ serviceName, date, startTime, endTime })}
       ${note('Si necesitas cancelar o reprogramar, recuerda hacerlo con al menos <strong>12 horas de anticipación</strong>.')}
     ${footer()}`,
@@ -177,7 +177,7 @@ export const sendAppointmentCompletedClient = async (to, { clientName, serviceNa
     subject: `Gracias por tu visita — ${APP_NAME}`,
     html: `${header()}
       ${pill('⭐', 'Cita completada', '#e0e7ff', '#3730a3')}
-      ${bodyHeader(`¡Gracias por tu visita, ${clientName}!`, 'Tu cita ha sido marcada como completada. Esperamos haberte atendido de la mejor manera.')}
+      ${bodyHeader(`¡Gracias por tu visita, ${escapeHtml(clientName)}!`, 'Tu cita ha sido marcada como completada. Esperamos haberte atendido de la mejor manera.')}
       ${appointmentRows({ serviceName, date, startTime, endTime })}
       ${note('Cuando quieras volver, estaremos encantados de atenderte. ¡Hasta pronto!')}
     ${footer()}`,

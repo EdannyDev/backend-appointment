@@ -197,7 +197,7 @@ export const resetPassword = async (rawToken, newPassword) => {
   );
 
   if (!rows.length)
-    throw { status: 400, message: 'El enlace es inválido o ha expirado' };
+    throw { status: 400, code: 'INVALID_TOKEN', message: 'El enlace es inválido o ha expirado' };
 
   const hashed = await bcrypt.hash(newPassword, 10);
 

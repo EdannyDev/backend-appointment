@@ -93,7 +93,8 @@ app.use((err, req, res, next) => {
 // Inicia el servidor verificando la conexión a la BD
 const startServer = async () => {
   try {
-    await db.getConnection();
+    const connection = await db.getConnection();
+    connection.release();
     logger.info('MySQL conectado correctamente');
     app.listen(process.env.PORT, () => {
       logger.info(`Servidor funcionando en puerto ${process.env.PORT}`);
