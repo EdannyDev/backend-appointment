@@ -17,6 +17,20 @@ const app = express();
 // Proxy para obtener la IP real del cliente
 app.set('trust proxy', 1);
 
+// Middleware para registrar la IP del cliente en las solicitudes de login
+app.use((req, res, next) => {
+  if (req.path.includes('/auth/login')) {
+    console.log(
+      'IP:', req.ip,
+      '| cadena:', req.headers['x-forwarded-for'],
+      '| real-ip:', req.headers['x-real-ip'],
+      '| vercel:', req.headers['x-vercel-forwarded-for'],
+      '| socket:', req.socket.remoteAddress
+    );
+  }
+  next();
+});
+
 // Helmet configurado: CSP desactivado (API JSON, sin HTML); CORP configurado (El frontend vive en otro dominio)
 app.use(helmet({
   contentSecurityPolicy: false,
