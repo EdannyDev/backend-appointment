@@ -106,7 +106,7 @@ describe('getAvailableSlots', () => {
   // El buffer de anticipación solo aplica cuando la fecha consultada es hoy
   test('respeta el buffer de anticipación al consultar horarios para hoy', async () => {
     const now = new Date();
-    const todayStr = now.toISOString().slice(0, 10);
+    const todayStr = now.toLocaleDateString('en-CA');
 
     const conn = createMockConn([
       [[]],
